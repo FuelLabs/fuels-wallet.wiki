@@ -1,5 +1,3 @@
-# Fuel Wallet Connector
-
 ## Objective
 Enable connectors that are not extensions to seamlessly integrate with Fuel Wallet's multiple connector standard, thus enhancing application-DApp interoperability.
 
