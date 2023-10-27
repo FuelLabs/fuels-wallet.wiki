@@ -1,0 +1,1 @@
+This WIKI focuses on documenting how the **__Fuel Wallet__** works, and the standards for other Wallet's to integrate through the **Fuel Wallet SDK**.
