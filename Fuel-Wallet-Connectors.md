@@ -123,22 +123,23 @@ class FuelWalletConnector extends FuelConnector {
 
 ## Fuel Wallet SDK
 
-With this new change, extensions will not be required to inject objects into the application window. With this new change, the application will be required to install the `@fuel-wallet/sdk` to interact with the application.
+With this new change, extensions will not be required to inject objects into the application window. With this new change, the application will be required to install the `@fuels/connectors` to interact with the application.
 
 ```tsx
-import { Fuel } from '@fuel-wallet/sdk';
-import { FuelWalletConnector } from '@fuel-wallet/sdk';
+import { Fuel } from 'fuels';
+import { FuelWalletConnector } from '@fuels/connectors';
 import { ThirdyPartyConnector } from '@thirdy-party/connector';
 
 // Fuel SDK instance
 const fuel = new Fuel({
-  // FuelWalletConnector is injected as a default connector
   connectors: [
+     new FuelWalletConnectors(),
      new ThirdyPartyConnector(),
   ]
 });
 
 // Wait for the connection response
+await fuel.selectConnector('Fuel Wallet');
 await fuel.connect();
 
 // Event based way
@@ -150,8 +151,8 @@ fuel.on('connection', (isConnected) => {
 Or as an **automatic injection,** this is made in this way to enable user Wallets that are not installed by the application to be visible on the Connector List.
 
 ```tsx
-import { Fuel, EventConnector } from '@fuel-wallet/sdk';
-import { FuelWalletConnector } from '@fuel-wallet/sdk';
+import { Fuel } from 'fuels';
+import { FuelWalletConnector } from '@fuels/connectors';
 import { ThirdyPartyConnector } from '@thirdy-party/connector';
 
 // Fuel SDK instance
@@ -165,11 +166,6 @@ const fuel = new Fuel({
 window.dispatchEvent(new CustomEvent('FuelConnector', {
   detail: new ThirdyPartyConnector()
 }));
-
-// Dispatch using utility EventConnector
-window.dispatchEvent(
-  new EventConnector(new ThirdyPartyConnector())
-);
 
 // Promise way
 await fuel.connect();
