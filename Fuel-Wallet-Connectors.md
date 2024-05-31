@@ -1,1 +1,0 @@
-Page moved to https://github.com/FuelLabs/fuel-connectors/wiki
